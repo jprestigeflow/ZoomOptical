@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zoom Optical — Premium Eyewear Toronto</title>
+  <meta name="description" content="Toronto's premier eyewear boutique. Designer frames, comprehensive eye exams, and contact lens fittings at two convenient locations." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+
+  <style>
+    /* ── RESET & BASE ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; }
+    body {
+      background: #080706;
+      color: #F0EBE1;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── DESIGN TOKENS ─────────────────────────────────────────── */
+    :root {
+      --gold:        #C9A84C;
+      --gold-light:  #E8C97A;
+      --gold-dim:    rgba(201, 168, 76, 0.18);
+      --cream:       #F0EBE1;
+      --cream-muted: #9A928A;
+      --bg:          #080706;
+      --bg2:         #111009;
+      --bg3:         #1A1814;
+      --border:      rgba(201, 168, 76, 0.15);
+      --radius:      4px;
+      --nav-h:       80px;
+      --transition:  420ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ── TYPOGRAPHY ────────────────────────────────────────────── */
+    .serif { font-family: 'Cormorant Garamond', serif; }
+    h1,h2,h3,h4 { font-family: 'Cormorant Garamond', serif; font-weight: 400; line-height: 1.1; }
+    h1 { font-size: clamp(3.2rem, 7vw, 8rem); letter-spacing: -0.02em; }
+    h2 { font-size: clamp(2rem, 4vw, 4rem); letter-spacing: -0.01em; }
+    h3 { font-size: clamp(1.4rem, 2.5vw, 2rem); }
+
+    .eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ── UTILITY ────────────────────────────────────────────────── */
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 clamp(1.5rem, 5vw, 4rem); }
+    .section { padding: clamp(5rem, 10vw, 9rem) 0; }
+    .gold { color: var(--gold); }
+    .italic { font-style: italic; }
+
+    /* ── IMAGE SMOOTH LOAD ──────────────────────────────────────── */
+    img { opacity: 0; transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1); }
+    img.img-ready { opacity: 1; }
+    /* Shimmer placeholder on image parent wrappers */
+    .brand-img-wrap,
+    .location-img-wrap,
+    .exam-img-side,
+    .trend-card,
+    .author-avatar-wrap { position: relative; background: var(--bg3); }
+    .who-image-wrap { background: var(--bg3); }
+
+    /* ── SCROLL REVEAL ──────────────────────────────────────────── */
+    .reveal { opacity: 0; transform: translate3d(0, 36px, 0); transition: opacity 0.95s cubic-bezier(0.16,1,0.3,1), transform 0.95s cubic-bezier(0.16,1,0.3,1); }
+    .reveal.in { opacity: 1; transform: translate3d(0, 0, 0); }
+    .reveal-delay-1 { transition-delay: 0.12s; }
+    .reveal-delay-2 { transition-delay: 0.24s; }
+    .reveal-delay-3 { transition-delay: 0.36s; }
+    .reveal-delay-4 { transition-delay: 0.48s; }
+
+    /* ── CURSOR ─────────────────────────────────────────────────── */
+    .cursor-dot {
+      width: 7px; height: 7px;
+      background: var(--gold);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 9999;
+      will-change: transform;
+    }
+    .cursor-ring {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(201,168,76,0.45);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 9999;
+      will-change: transform;
+      transition: width 0.35s cubic-bezier(0.16,1,0.3,1), height 0.35s cubic-bezier(0.16,1,0.3,1), border-color 0.3s ease, opacity 0.3s ease;
+    }
+    .cursor-ring.hovering { width: 56px; height: 56px; border-color: var(--gold); }
+
+    /* ── NAVBAR ─────────────────────────────────────────────────── */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      z-index: 1000;
+      transition: background var(--transition), box-shadow var(--transition);
+    }
+    #navbar.scrolled {
+      background: rgba(8, 7, 6, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .nav-inner {
+      height: 100%;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cream);
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links {
+      display: flex; align-items: center; gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links li a {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--cream-muted);
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav-links li a::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 1px; background: var(--gold);
+      transform: scaleX(0); transform-origin: right;
+      transition: transform 0.3s ease;
+    }
+    .nav-links li a:hover { color: var(--cream); }
+    .nav-links li a:hover::after { transform: scaleX(1); transform-origin: left; }
+    .nav-cta {
+      font-size: 0.6875rem; font-weight: 600;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 0.65rem 1.5rem;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition);
+    }
+    .nav-cta:hover { background: var(--gold); color: #080706; }
+    .nav-mobile-toggle { display: none; cursor: pointer; }
+    .nav-mobile-toggle span {
+      display: block; width: 24px; height: 1px;
+      background: var(--cream); margin: 6px 0;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    /* Mobile nav */
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .nav-mobile-toggle { display: block; }
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: fixed; top: var(--nav-h); left: 0; right: 0; bottom: 0;
+        background: rgba(8,7,6,0.97);
+        align-items: center; justify-content: center;
+        gap: 2.5rem; z-index: 999;
+      }
+      .nav-links.open li a { font-size: 1rem; }
+    }
+
+    /* ── HERO ────────────────────────────────────────────────────── */
+    #hero {
+      position: relative;
+      height: 100svh; min-height: 700px;
+      display: flex; align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1574258495973-f010dfbb5371?w=1920&q=85&auto=format&fit=crop');
+      background-size: cover; background-position: center 30%;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(8,7,6,0.88) 0%,
+        rgba(8,7,6,0.60) 50%,
+        rgba(8,7,6,0.78) 100%
+      );
+    }
+    .hero-grain {
+      position: absolute; inset: 0;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4'/%3E%3C/filter%3E%3Crect width='512' height='512' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-size: 200px;
+    }
+
+    /* SVG lens ornament */
+    .hero-lens {
+      position: absolute; right: 8%; top: 50%;
+      transform: translateY(-50%);
+      width: min(400px, 40vw);
+      opacity: 0.12;
+      animation: lensRotate 60s linear infinite;
+    }
+    @keyframes lensRotate {
+      from { transform: translateY(-50%) rotate(0deg); }
+      to   { transform: translateY(-50%) rotate(360deg); }
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 820px;
+    }
+    .hero-eyebrow {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .hero-eyebrow .line {
+      width: 40px; height: 1px; background: var(--gold);
+    }
+    .hero-title {
+      font-size: clamp(3.5rem, 8vw, 9rem);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      margin-bottom: 2rem;
+    }
+    .hero-title em { font-style: italic; color: var(--gold); display: block; }
+    .hero-sub {
+      font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+      color: var(--cream-muted);
+      max-width: 480px;
+      line-height: 1.8;
+      margin-bottom: 3rem;
+    }
+    .hero-actions { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+    .btn-primary {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6875rem; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      padding: 1rem 2.5rem;
+      background: var(--gold); color: #080706;
+      cursor: pointer; border: 1px solid var(--gold);
+      transition: background var(--transition), transform 0.2s ease;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-secondary {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6875rem; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      padding: 1rem 2.5rem;
+      background: transparent;
+      border: 1px solid rgba(240,235,225,0.3);
+      color: var(--cream);
+      cursor: pointer;
+      transition: border-color var(--transition), transform 0.2s ease;
+      display: inline-block;
+    }
+    .btn-secondary:hover { border-color: var(--cream); transform: translateY(-2px); }
+
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.75rem;
+      font-size: 0.625rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--cream-muted); cursor: pointer; z-index: 2;
+      animation: scrollBounce 2.5s ease-in-out infinite;
+    }
+    .hero-scroll svg { width: 20px; height: 20px; }
+    @keyframes scrollBounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ── MARQUEE STRIP ────────────────────────────────────────── */
+    .marquee-section {
+      padding: 1.75rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg2);
+      overflow: hidden;
+    }
+    .marquee-track {
+      display: flex; gap: 0;
+      white-space: nowrap;
+      animation: marqueeScroll 30s linear infinite;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .marquee-item {
+      flex-shrink: 0;
+      padding: 0 3.5rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cream-muted);
+      display: flex; align-items: center; gap: 3.5rem;
+      transition: color 0.3s ease;
+    }
+    .marquee-item:hover { color: var(--gold); }
+    .marquee-dot {
+      width: 4px; height: 4px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ── WHO WE ARE ─────────────────────────────────────────────── */
+    #who { background: var(--bg); }
+    .who-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem, 6vw, 7rem);
+      align-items: center;
+    }
+    .who-image-wrap {
+      position: relative;
+    }
+    .who-image-wrap::before {
+      content: '';
+      position: absolute;
+      top: -20px; left: -20px;
+      right: 20px; bottom: 20px;
+      border: 1px solid var(--border);
+      z-index: 0;
+      transition: transform 0.6s ease;
+    }
+    .who-image-wrap:hover::before { transform: translate(-6px, -6px); }
+    .who-img {
+      position: relative; z-index: 1;
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      filter: grayscale(20%) contrast(1.05);
+      transition: filter 0.6s ease;
+    }
+    .who-image-wrap:hover .who-img { filter: grayscale(0%) contrast(1.05); }
+    .who-tag {
+      position: absolute; z-index: 2;
+      bottom: -1.5rem; right: -1.5rem;
+      background: var(--gold);
+      color: #080706;
+      padding: 1.25rem 1.75rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+    .who-tag small {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-top: 0.25rem;
+    }
+    .who-text { padding: clamp(0, 2vw, 2rem) 0; }
+    .who-text .eyebrow { margin-bottom: 1.25rem; }
+    .who-text h2 { margin-bottom: 2rem; }
+    .who-text p {
+      color: var(--cream-muted);
+      margin-bottom: 1.5rem;
+      font-size: 0.9375rem;
+      line-height: 1.85;
+    }
+    .who-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem; margin-top: 2.5rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .stat-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.75rem; font-weight: 600;
+      color: var(--gold); line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+    .stat-label {
+      font-size: 0.6875rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--cream-muted);
+    }
+
+    @media (max-width: 900px) {
+      .who-grid { grid-template-columns: 1fr; }
+      .who-image-wrap { max-width: 480px; }
+    }
+
+    /* ── SERVICES ────────────────────────────────────────────────── */
+    #services { background: var(--bg2); }
+    .services-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: clamp(3rem, 5vw, 5rem);
+      gap: 2rem; flex-wrap: wrap;
+    }
+    .services-header p {
+      max-width: 400px;
+      color: var(--cream-muted); font-size: 0.9375rem; line-height: 1.8;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: var(--border);
+    }
+    .service-card {
+      position: relative;
+      background: var(--bg2);
+      padding: clamp(2rem, 4vw, 3.5rem);
+      overflow: hidden;
+      cursor: default;
+      transition: background var(--transition);
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.5s ease;
+    }
+    .service-card:hover { background: var(--bg3); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem; font-weight: 300;
+      color: rgba(201,168,76,0.08);
+      line-height: 1;
+      margin-bottom: 1.5rem;
+      transition: color var(--transition);
+    }
+    .service-card:hover .service-num { color: rgba(201,168,76,0.15); }
+    .service-icon {
+      width: 48px; height: 48px;
+      margin-bottom: 1.5rem;
+      color: var(--gold);
+    }
+    .service-card h3 { margin-bottom: 1rem; }
+    .service-card p {
+      color: var(--cream-muted); font-size: 0.875rem; line-height: 1.85;
+    }
+    .service-link {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      margin-top: 2rem;
+      font-size: 0.6875rem; font-weight: 600;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--gold);
+      cursor: pointer;
+      transition: gap 0.3s ease;
+    }
+    .service-link:hover { gap: 0.9rem; }
+
+    @media (max-width: 768px) {
+      .services-grid { grid-template-columns: 1fr; background: transparent; gap: 1.5rem; }
+      .service-card { border: 1px solid var(--border); }
+    }
+
+    /* ── COLLECTIONS ─────────────────────────────────────────────── */
+    #collections { background: var(--bg); }
+    .collections-header {
+      text-align: center;
+      margin-bottom: clamp(3rem, 5vw, 5rem);
+    }
+    .collections-header .eyebrow { margin-bottom: 1.25rem; }
+    .collections-header h2 { margin-bottom: 1rem; }
+    .collections-header p {
+      color: var(--cream-muted); font-size: 0.9375rem;
+      max-width: 520px; margin: 0 auto;
+    }
+    .brands-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: var(--border);
+      margin-bottom: 5rem;
+    }
+    .brand-card {
+      background: var(--bg);
+      padding: clamp(2rem, 3vw, 3rem);
+      display: flex; flex-direction: column;
+      align-items: flex-start;
+      cursor: pointer;
+      transition: background var(--transition);
+      position: relative; overflow: hidden;
+    }
+    .brand-card::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(201,168,76,0.06), transparent);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .brand-card:hover { background: var(--bg3); }
+    .brand-card:hover::after { opacity: 1; }
+    .brand-img-wrap {
+      width: 100%;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+      background: var(--bg3);
+    }
+    .brand-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease, filter 0.6s ease;
+      filter: grayscale(40%);
+    }
+    .brand-card:hover .brand-img { transform: scale(1.05); filter: grayscale(0%); }
+    .brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem; font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .brand-origin {
+      font-size: 0.6875rem; font-weight: 500;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--cream-muted);
+    }
+
+    @media (max-width: 900px) {
+      .brands-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .brands-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── EYE EXAM FEATURE ─────────────────────────────────────────── */
+    .exam-feature {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      background: var(--border);
+      gap: 1.5px;
+    }
+    .exam-img-side {
+      position: relative; overflow: hidden;
+    }
+    .exam-img {
+      width: 100%; height: 100%;
+      min-height: 500px;
+      object-fit: cover;
+      filter: grayscale(20%);
+      transition: transform 0.8s ease;
+    }
+    .exam-img-side:hover .exam-img { transform: scale(1.03); }
+    .exam-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(8,7,6,0.4), rgba(8,7,6,0.1));
+    }
+    .exam-text-side {
+      background: var(--bg3);
+      padding: clamp(3rem, 6vw, 6rem);
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .exam-text-side .eyebrow { margin-bottom: 1.5rem; }
+    .exam-text-side h2 { margin-bottom: 1.5rem; }
+    .exam-text-side p {
+      color: var(--cream-muted); font-size: 0.9375rem; line-height: 1.85;
+      margin-bottom: 1.25rem;
+    }
+    .exam-list {
+      list-style: none;
+      margin: 1.5rem 0 2.5rem;
+    }
+    .exam-list li {
+      display: flex; align-items: flex-start; gap: 1rem;
+      font-size: 0.875rem; color: var(--cream-muted);
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.6;
+    }
+    .exam-list li::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--gold); border-radius: 50%;
+      margin-top: 0.45rem; flex-shrink: 0;
+    }
+
+    @media (max-width: 900px) {
+      .exam-feature { grid-template-columns: 1fr; }
+      .exam-img { min-height: 320px; }
+    }
+
+    /* ── LOCATIONS ────────────────────────────────────────────────── */
+    #where { background: var(--bg2); }
+    .locations-header {
+      text-align: center;
+      margin-bottom: clamp(3rem, 5vw, 5rem);
+    }
+    .locations-header .eyebrow { margin-bottom: 1.25rem; }
+    .locations-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5px;
+      background: var(--border);
+    }
+    .location-card {
+      background: var(--bg2);
+      overflow: hidden;
+      transition: background var(--transition);
+    }
+    .location-card:hover { background: var(--bg3); }
+    .location-img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      filter: grayscale(30%) brightness(0.7);
+      transition: filter 0.6s ease, transform 0.6s ease;
+    }
+    .location-card:hover .location-img { filter: grayscale(0%) brightness(0.8); transform: scale(1.02); }
+    .location-img-wrap { overflow: hidden; }
+    .location-body { padding: clamp(2rem, 3vw, 3rem); }
+    .location-badge {
+      display: inline-block;
+      font-size: 0.6rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: #080706; background: var(--gold);
+      padding: 0.3rem 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .location-body h3 { margin-bottom: 1.25rem; }
+    .location-detail {
+      display: flex; align-items: flex-start; gap: 0.85rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.875rem; color: var(--cream-muted); line-height: 1.6;
+    }
+    .location-detail svg {
+      width: 16px; height: 16px;
+      color: var(--gold); flex-shrink: 0; margin-top: 2px;
+    }
+    .location-hours {
+      margin-top: 1.5rem; padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .hours-title {
+      font-size: 0.6875rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--cream-muted); margin-bottom: 0.75rem;
+    }
+    .hours-row {
+      display: flex; justify-content: space-between;
+      font-size: 0.8125rem; color: var(--cream-muted);
+      padding: 0.35rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .hours-row span:last-child { color: var(--cream); }
+    .location-cta {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      margin-top: 2rem;
+      font-size: 0.6875rem; font-weight: 600;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--gold); cursor: pointer;
+      transition: gap 0.3s ease;
+    }
+    .location-cta:hover { gap: 0.9rem; }
+
+    @media (max-width: 768px) {
+      .locations-grid { grid-template-columns: 1fr; background: transparent; gap: 1.5rem; }
+      .location-card { border: 1px solid var(--border); }
+    }
+
+    /* ── TESTIMONIALS ─────────────────────────────────────────────── */
+    #testimonials { background: var(--bg); }
+    .testimonials-header {
+      text-align: center;
+      margin-bottom: clamp(3rem, 5vw, 5rem);
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: var(--border);
+    }
+    .testimonial-card {
+      background: var(--bg);
+      padding: clamp(2rem, 3.5vw, 3.5rem);
+      transition: background var(--transition);
+      position: relative;
+    }
+    .testimonial-card:hover { background: var(--bg3); }
+    .quote-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 6rem; line-height: 0.7;
+      color: var(--gold-dim);
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+    .testimonial-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; font-weight: 400;
+      font-style: italic;
+      line-height: 1.7;
+      color: var(--cream);
+      margin-bottom: 2rem;
+    }
+    .testimonial-author {
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .author-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      filter: grayscale(30%);
+    }
+    .author-name {
+      font-size: 0.8125rem; font-weight: 600;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.15rem;
+    }
+    .author-detail {
+      font-size: 0.6875rem; color: var(--cream-muted);
+      letter-spacing: 0.05em;
+    }
+    .stars { color: var(--gold); font-size: 0.75rem; letter-spacing: 0.1em; margin-bottom: 0.25rem; }
+
+    @media (max-width: 900px) {
+      .testimonials-grid { grid-template-columns: 1fr; background: transparent; gap: 1.5rem; }
+      .testimonial-card { border: 1px solid var(--border); }
+    }
+
+    /* ── TRENDS STRIP ─────────────────────────────────────────────── */
+    .trends-section { background: var(--bg3); }
+    .trends-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5px;
+      background: var(--border);
+    }
+    .trend-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .trend-img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      filter: grayscale(20%) brightness(0.8);
+      transition: transform 0.7s ease, filter 0.5s ease;
+    }
+    .trend-card:hover .trend-img { transform: scale(1.08); filter: grayscale(0%) brightness(0.9); }
+    .trend-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(8,7,6,0.85) 0%, transparent 50%);
+    }
+    .trend-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 1.5rem;
+    }
+    .trend-label .eyebrow { font-size: 0.5625rem; margin-bottom: 0.35rem; }
+    .trend-label h4 { font-size: 1.1rem; }
+
+    @media (max-width: 768px) {
+      .trends-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ── CTA BANNER ────────────────────────────────────────────────── */
+    .cta-banner {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(5rem, 10vw, 10rem) 0;
+      text-align: center;
+    }
+    .cta-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1516733725897-1aa73b87c8e8?w=1600&q=80&auto=format&fit=crop');
+      background-size: cover; background-position: center;
+    }
+    .cta-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(8,7,6,0.92), rgba(30,24,10,0.90));
+    }
+    .cta-content {
+      position: relative; z-index: 2;
+    }
+    .cta-content .eyebrow { margin-bottom: 1.5rem; }
+    .cta-content h2 {
+      font-size: clamp(2.5rem, 5vw, 5rem);
+      margin-bottom: 1.5rem;
+    }
+    .cta-content p {
+      color: var(--cream-muted); font-size: 1rem;
+      max-width: 500px; margin: 0 auto 3rem;
+      line-height: 1.8;
+    }
+    .cta-actions { display: flex; gap: 1.25rem; justify-content: center; flex-wrap: wrap; }
+
+    /* ── CONTACT ─────────────────────────────────────────────────── */
+    #contact { background: var(--bg2); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: clamp(3rem, 6vw, 7rem);
+      align-items: start;
+    }
+    .contact-info .eyebrow { margin-bottom: 1.25rem; }
+    .contact-info h2 { margin-bottom: 1.5rem; }
+    .contact-info p {
+      color: var(--cream-muted); font-size: 0.9375rem; line-height: 1.85;
+      margin-bottom: 2.5rem;
+    }
+    .contact-detail {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.875rem;
+    }
+    .contact-detail svg { width: 18px; height: 18px; color: var(--gold); flex-shrink: 0; }
+    .contact-detail a { color: var(--cream-muted); transition: color 0.3s ease; }
+    .contact-detail a:hover { color: var(--gold); }
+    .contact-social {
+      display: flex; gap: 1.25rem; margin-top: 2.5rem;
+    }
+    .social-btn {
+      width: 44px; height: 44px;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--cream-muted); cursor: pointer;
+      transition: border-color var(--transition), color var(--transition), background var(--transition);
+    }
+    .social-btn:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-dim); }
+    .social-btn svg { width: 18px; height: 18px; }
+
+    /* Form */
+    .contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .form-group label {
+      font-size: 0.6875rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--cream-muted);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--cream);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.875rem;
+      padding: 0.875rem 1rem;
+      outline: none;
+      transition: border-color 0.3s ease;
+      -webkit-appearance: none;
+      appearance: none;
+      border-radius: 0;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--gold); }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(154,146,138,0.5); }
+    .form-group textarea { min-height: 120px; resize: vertical; }
+    .form-group select { cursor: pointer; }
+    .form-group select option { background: var(--bg3); }
+
+    @media (max-width: 900px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    /* ── FOOTER ────────────────────────────────────────────────────── */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 5rem 0 2.5rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 4rem;
+    }
+    .footer-brand .nav-logo { font-size: 1.4rem; display: block; margin-bottom: 1.25rem; }
+    .footer-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--cream-muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+    .footer-col h4 {
+      font-size: 0.6875rem; font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--cream-muted);
+      margin-bottom: 1.5rem;
+    }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 0.65rem; }
+    .footer-links li a {
+      font-size: 0.875rem; color: rgba(154,146,138,0.7);
+      transition: color 0.3s ease;
+    }
+    .footer-links li a:hover { color: var(--gold); }
+    .footer-address {
+      font-size: 0.8125rem; color: rgba(154,146,138,0.7);
+      line-height: 1.8; margin-bottom: 0.75rem;
+    }
+    .footer-phone { font-size: 0.875rem; color: var(--cream-muted); }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 2rem; border-top: 1px solid var(--border);
+      flex-wrap: wrap; gap: 1rem;
+      font-size: 0.75rem; color: rgba(154,146,138,0.5);
+    }
+
+    @media (max-width: 900px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px) {
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── LOADER ────────────────────────────────────────────────────── */
+    #loader {
+      position: fixed; inset: 0; z-index: 9999;
+      background: var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      transition: opacity 0.7s ease;
+    }
+    #loader.fade-out { opacity: 0; pointer-events: none; }
+    .loader-inner { text-align: center; }
+    .loader-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 600;
+      letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--cream);
+      margin-bottom: 2rem;
+      animation: loaderPulse 1.5s ease-in-out infinite;
+    }
+    .loader-logo span { color: var(--gold); }
+    @keyframes loaderPulse {
+      0%,100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .loader-bar-wrap {
+      width: 200px; height: 1px;
+      background: rgba(201,168,76,0.2);
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .loader-bar {
+      height: 100%; width: 0;
+      background: var(--gold);
+      animation: loaderFill 1.8s ease forwards;
+    }
+    @keyframes loaderFill { to { width: 100%; } }
+
+    /* ── BACK TO TOP ────────────────────────────────────────────── */
+    #btt {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 100;
+      width: 48px; height: 48px;
+      background: var(--bg3); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s ease, background var(--transition), border-color var(--transition);
+    }
+    #btt.visible { opacity: 1; pointer-events: auto; }
+    #btt:hover { background: var(--gold-dim); border-color: var(--gold); }
+    #btt svg { width: 18px; height: 18px; color: var(--gold); }
+
+    /* ── MISC ─────────────────────────────────────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gold-dim); }
+  </style>
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">ZOOM <span>OPTICAL</span></div>
+      <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+    </div>
+  </div>
+
+  <!-- CUSTOM CURSOR (desktop only) -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- BACK TO TOP -->
+  <button id="btt" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"/></svg>
+  </button>
+
+  <!-- NAVBAR -->
+  <nav id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#hero" class="nav-logo">ZOOM <span>OPTICAL</span></a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#who">Who We Are</a></li>
+          <li><a href="#collections">Collections</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#where">Locations</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="#contact" class="nav-cta">Book Eye Exam</a>
+        <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-grain"></div>
+
+    <!-- SVG lens ornament -->
+    <svg class="hero-lens" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="200" cy="200" r="180" stroke="white" stroke-width="0.5"/>
+      <circle cx="200" cy="200" r="140" stroke="white" stroke-width="0.5"/>
+      <circle cx="200" cy="200" r="100" stroke="white" stroke-width="1"/>
+      <circle cx="200" cy="200" r="60" stroke="white" stroke-width="0.5"/>
+      <line x1="200" y1="20" x2="200" y2="380" stroke="white" stroke-width="0.5"/>
+      <line x1="20" y1="200" x2="380" y2="200" stroke="white" stroke-width="0.5"/>
+      <line x1="72.7" y1="72.7" x2="327.3" y2="327.3" stroke="white" stroke-width="0.5"/>
+      <line x1="327.3" y1="72.7" x2="72.7" y2="327.3" stroke="white" stroke-width="0.5"/>
+      <circle cx="200" cy="200" r="12" stroke="white" stroke-width="1.5"/>
+    </svg>
+
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="line"></span>
+          <span class="eyebrow">Toronto's Premier Eyewear Boutique</span>
+        </div>
+        <h1 class="hero-title">
+          Zoom In
+          <em>The Beauty</em>
+          Of The World.
+        </h1>
+        <p class="hero-sub">
+          Two locations. Hundreds of curated frames. One promise — to help you see the world in perfect clarity and undeniable style.
+        </p>
+        <div class="hero-actions">
+          <a href="#collections" class="btn-primary">Explore Collections</a>
+          <a href="#contact" class="btn-secondary">Book Eye Exam</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll" onclick="document.getElementById('who').scrollIntoView({behavior:'smooth'})">
+      <span>Scroll</span>
+      <svg fill="none" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- MARQUEE: BRAND STRIP -->
+  <div class="marquee-section" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <!-- Items repeated for seamless loop -->
+      <div class="marquee-item">LINDBERG <span class="marquee-dot"></span></div>
+      <div class="marquee-item">MYKITA <span class="marquee-dot"></span></div>
+      <div class="marquee-item">SALT <span class="marquee-dot"></span></div>
+      <div class="marquee-item">TOM FORD <span class="marquee-dot"></span></div>
+      <div class="marquee-item">CAROLINE <span class="marquee-dot"></span></div>
+      <div class="marquee-item">ÉTÉ <span class="marquee-dot"></span></div>
+      <div class="marquee-item">LINDBERG <span class="marquee-dot"></span></div>
+      <div class="marquee-item">MYKITA <span class="marquee-dot"></span></div>
+      <div class="marquee-item">SALT <span class="marquee-dot"></span></div>
+      <div class="marquee-item">TOM FORD <span class="marquee-dot"></span></div>
+      <div class="marquee-item">CAROLINE <span class="marquee-dot"></span></div>
+      <div class="marquee-item">ÉTÉ <span class="marquee-dot"></span></div>
+    </div>
+  </div>
+
+  <!-- WHO WE ARE -->
+  <section id="who" class="section">
+    <div class="container">
+      <div class="who-grid">
+        <div class="who-image-wrap reveal">
+          <img
+            class="who-img"
+            src="https://images.unsplash.com/photo-1556741576-09e3ac4b3a45?w=900&q=85&auto=format&fit=crop"
+            alt="Inside Zoom Optical boutique, Toronto"
+            loading="lazy"
+          />
+          <div class="who-tag">
+            2
+            <small>Locations</small>
+          </div>
+        </div>
+        <div class="who-text">
+          <p class="eyebrow reveal">Who We Are</p>
+          <h2 class="reveal reveal-delay-1">A Boutique Built<br/><em class="italic gold">For Vision Lovers.</em></h2>
+          <p class="reveal reveal-delay-2">
+            Zoom Optical is Toronto's destination for premium eyewear and exceptional eye care. Since opening our doors, we've been dedicated to combining clinical expertise with genuine fashion sensibility — because your glasses say more about you than any accessory you own.
+          </p>
+          <p class="reveal reveal-delay-2">
+            Our opticians are not salespeople. They are consultants who take the time to understand your lifestyle, face shape, and personal aesthetic before ever suggesting a frame. We believe that the right pair of glasses can change how you see yourself — and how the world sees you.
+          </p>
+          <div class="who-stats reveal reveal-delay-3">
+            <div>
+              <div class="stat-val">15+</div>
+              <div class="stat-label">Years in Toronto</div>
+            </div>
+            <div>
+              <div class="stat-val">500+</div>
+              <div class="stat-label">Frame Styles</div>
+            </div>
+            <div>
+              <div class="stat-val">6</div>
+              <div class="stat-label">Luxury Brands</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section">
+    <div class="container">
+      <div class="services-header">
+        <div>
+          <p class="eyebrow reveal">What We Offer</p>
+          <h2 class="reveal reveal-delay-1">Complete Eye Care,<br/><em class="italic gold">All Under One Roof.</em></h2>
+        </div>
+        <p class="reveal reveal-delay-2">From comprehensive eye exams to the finest eyewear in Toronto, Zoom Optical offers everything you need for perfect vision and effortless style.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-num">01</div>
+          <svg class="service-icon" fill="none" viewBox="0 0 48 48" stroke-width="1" stroke="currentColor" aria-hidden="true">
+            <circle cx="24" cy="24" r="10"/>
+            <path d="M4 24c0 0 7-14 20-14s20 14 20 14-7 14-20 14S4 24 4 24z"/>
+            <circle cx="24" cy="24" r="3" fill="currentColor"/>
+          </svg>
+          <h3>Eye Examinations</h3>
+          <p>Thorough, technology-driven eye exams by experienced optometrists. We evaluate your full ocular health, check for glaucoma, macular degeneration, cataracts, and determine your precise prescription — so you always see your best.</p>
+          <a href="#contact" class="service-link">
+            Book Now
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+            </svg>
+          </a>
+        </div>
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-num">02</div>
+          <svg class="service-icon" fill="none" viewBox="0 0 48 48" stroke-width="1" stroke="currentColor" aria-hidden="true">
+            <circle cx="24" cy="24" r="14"/>
+            <circle cx="24" cy="24" r="7"/>
+            <circle cx="24" cy="24" r="2" fill="currentColor"/>
+            <path d="M24 10V7M24 41v-3M10 24H7M41 24h-3"/>
+          </svg>
+          <h3>Contact Lens Fitting</h3>
+          <p>Finding the perfect contact lens is a science. Our specialists conduct detailed assessments of your corneal curvature and ocular health, then trial-fit you with lenses from the world's best manufacturers — daily disposables, monthly wear, toric, and multifocal options.</p>
+          <a href="#contact" class="service-link">
+            Learn More
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+            </svg>
+          </a>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-num">03</div>
+          <svg class="service-icon" fill="none" viewBox="0 0 48 48" stroke-width="1" stroke="currentColor" aria-hidden="true">
+            <rect x="6" y="18" width="36" height="12" rx="6"/>
+            <circle cx="18" cy="24" r="5"/>
+            <circle cx="30" cy="24" r="5"/>
+            <path d="M8 22l-4-2M40 22l4-2"/>
+          </svg>
+          <h3>Designer Eyewear</h3>
+          <p>Curated collections from the world's most prestigious eyewear houses — Lindberg, MYKITA, SALT, Tom Ford, Caroline, and ÉTÉ. Every frame in our boutique is selected for craftsmanship, material quality, and wearability. Prescription lenses crafted on-site.</p>
+          <a href="#collections" class="service-link">
+            View Collections
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EYE EXAM FEATURE -->
+  <div class="exam-feature">
+    <div class="exam-img-side">
+      <img
+        class="exam-img"
+        src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=900&q=85&auto=format&fit=crop"
+        alt="Optometrist conducting an eye exam at Zoom Optical"
+        loading="lazy"
+      />
+      <div class="exam-img-overlay"></div>
+    </div>
+    <div class="exam-text-side">
+      <p class="eyebrow reveal">Comprehensive Eye Health</p>
+      <h2 class="reveal reveal-delay-1">Your Eyes Deserve<br/><em class="italic gold">Expert Attention.</em></h2>
+      <p class="reveal reveal-delay-2">Annual eye exams aren't just about getting a new prescription. A routine exam can detect early signs of serious health conditions — often before any symptoms appear.</p>
+      <ul class="exam-list reveal reveal-delay-3">
+        <li>Comprehensive visual acuity testing</li>
+        <li>Intraocular pressure check (glaucoma screening)</li>
+        <li>Retinal health assessment</li>
+        <li>Diabetic eye disease screening</li>
+        <li>Digital retinal photography</li>
+        <li>Pediatric and senior vision assessments</li>
+      </ul>
+      <a href="#contact" class="btn-primary reveal reveal-delay-4">Schedule Your Exam</a>
+    </div>
+  </div>
+
+  <!-- COLLECTIONS -->
+  <section id="collections" class="section">
+    <div class="container">
+      <div class="collections-header">
+        <p class="eyebrow reveal">Our Collections</p>
+        <h2 class="reveal reveal-delay-1">The World's Finest<br/><em class="italic gold">Eyewear Brands.</em></h2>
+        <p class="reveal reveal-delay-2">We carry only the most exceptional eyewear houses — chosen for their design integrity, materials, and the quiet confidence they give the people who wear them.</p>
+      </div>
+      <div class="brands-grid">
+        <div class="brand-card reveal">
+          <div class="brand-img-wrap">
+            <img class="brand-img"
+              src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=700&q=80&auto=format&fit=crop"
+              alt="Lindberg eyewear" loading="lazy"/>
+          </div>
+          <div class="brand-name">Lindberg</div>
+          <div class="brand-origin">Denmark — Since 1983</div>
+        </div>
+        <div class="brand-card reveal reveal-delay-1">
+          <div class="brand-img-wrap">
+            <img class="brand-img"
+              src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?w=700&q=80&auto=format&fit=crop"
+              alt="MYKITA eyewear" loading="lazy"/>
+          </div>
+          <div class="brand-name">MYKITA</div>
+          <div class="brand-origin">Germany — Since 2003</div>
+        </div>
+        <div class="brand-card reveal reveal-delay-2">
+          <div class="brand-img-wrap">
+            <img class="brand-img"
+              src="https://images.unsplash.com/photo-1508296695146-257a814070b4?w=700&q=80&auto=format&fit=crop"
+              alt="SALT eyewear" loading="lazy"/>
+          </div>
+          <div class="brand-name">SALT.</div>
+          <div class="brand-origin">California, USA</div>
+        </div>
+        <div class="brand-card reveal">
+          <div class="brand-img-wrap">
+            <img class="brand-img"
+              src="https://images.unsplash.com/photo-1556306535-0f09a537f0a3?w=700&q=80&auto=format&fit=crop"
+              alt="Tom Ford eyewear" loading="lazy"/>
+          </div>
+          <div class="brand-name">Tom Ford</div>
+          <div class="brand-origin">Italy — Luxury House</div>
+        </div>
+        <div class="brand-card reveal reveal-delay-1">
+          <div class="brand-img-wrap">
+            <img class="brand-img"
+              src="https://images.unsplash.com/photo-1542272201-b1ca555f8505?w=700&q=80&auto=format&fit=crop"
+              alt="Caroline eyewear" loading="lazy"/>
+          </div>
+          <div class="brand-name">Caroline</div>
+          <div class="brand-origin">France — Artisan</div>
+        </div>
+        <div class="brand-card reveal reveal-delay-2">
+          <div class="brand-img-wrap">
+            <img class="brand-img"
+              src="https://images.unsplash.com/photo-1534126511673-b6899657816a?w=700&q=80&auto=format&fit=crop"
+              alt="Ete eyewear" loading="lazy"/>
+          </div>
+          <div class="brand-name">ÉTÉ</div>
+          <div class="brand-origin">Japan — Contemporary</div>
+        </div>
+      </div>
+
+      <!-- TRENDS -->
+      <div class="trends-section">
+        <div class="trends-grid">
+          <div class="trend-card reveal">
+            <img class="trend-img"
+              src="https://images.unsplash.com/photo-1545291730-faff8ca1d4b0?w=500&q=80&auto=format&fit=crop&crop=faces"
+              alt="Oversized frames trend" loading="lazy"/>
+            <div class="trend-overlay"></div>
+            <div class="trend-label">
+              <p class="eyebrow">2025 Trend</p>
+              <h4>Oversized Silhouettes</h4>
+            </div>
+          </div>
+          <div class="trend-card reveal reveal-delay-1">
+            <img class="trend-img"
+              src="https://images.unsplash.com/photo-1483347756197-71ef80e95f73?w=500&q=80&auto=format&fit=crop"
+              alt="Titanium frames trend" loading="lazy"/>
+            <div class="trend-overlay"></div>
+            <div class="trend-label">
+              <p class="eyebrow">Material</p>
+              <h4>Lightweight Titanium</h4>
+            </div>
+          </div>
+          <div class="trend-card reveal reveal-delay-2">
+            <img class="trend-img"
+              src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=500&q=80&auto=format&fit=crop"
+              alt="Tinted lenses trend" loading="lazy"/>
+            <div class="trend-overlay"></div>
+            <div class="trend-label">
+              <p class="eyebrow">Lens Trend</p>
+              <h4>Warm Tints & Gradients</h4>
+            </div>
+          </div>
+          <div class="trend-card reveal reveal-delay-3">
+            <img class="trend-img"
+              src="https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?w=500&q=80&auto=format&fit=crop"
+              alt="Retro frames trend" loading="lazy"/>
+            <div class="trend-overlay"></div>
+            <div class="trend-label">
+              <p class="eyebrow">Classic Revival</p>
+              <h4>Retro Round Frames</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATIONS -->
+  <section id="where" class="section">
+    <div class="container">
+      <div class="locations-header">
+        <p class="eyebrow reveal">Find Us</p>
+        <h2 class="reveal reveal-delay-1">Two Iconic<br/><em class="italic gold">Toronto Locations.</em></h2>
+      </div>
+      <div class="locations-grid">
+        <!-- Location 1 -->
+        <div class="location-card reveal">
+          <div class="location-img-wrap">
+            <img class="location-img"
+              src="https://images.unsplash.com/photo-1462899006636-339e08d1844e?w=900&q=80&auto=format&fit=crop"
+              alt="Financial District, Toronto" loading="lazy"/>
+          </div>
+          <div class="location-body">
+            <span class="location-badge">Financial District</span>
+            <h3>King Street West</h3>
+            <div class="location-detail">
+              <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+              </svg>
+              <span>145 King Street West, Concourse Level<br/>Toronto, ON</span>
+            </div>
+            <div class="location-detail">
+              <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+              </svg>
+              <span><a href="tel:4163508880">416-350-8880</a> &nbsp;|&nbsp; Fax: 416-350-8881</span>
+            </div>
+            <div class="location-hours">
+              <div class="hours-title">Hours of Operation</div>
+              <div class="hours-row"><span>Monday – Friday</span><span>9:00 AM – 6:00 PM</span></div>
+              <div class="hours-row"><span>Saturday</span><span>10:00 AM – 5:00 PM</span></div>
+              <div class="hours-row"><span>Sunday</span><span>Closed</span></div>
+            </div>
+            <a href="https://www.google.com/maps/search/145+King+Street+West+Toronto" target="_blank" rel="noopener" class="location-cta">
+              Get Directions
+              <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+        <!-- Location 2 -->
+        <div class="location-card reveal reveal-delay-2">
+          <div class="location-img-wrap">
+            <img class="location-img"
+              src="https://images.unsplash.com/photo-1440778303588-435521a205bc?w=900&q=80&auto=format&fit=crop"
+              alt="Yonge Lawrence Village, Toronto" loading="lazy"/>
+          </div>
+          <div class="location-body">
+            <span class="location-badge">Yonge Lawrence Village</span>
+            <h3>Yonge Street</h3>
+            <div class="location-detail">
+              <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+              </svg>
+              <span>3080 Yonge Street<br/>Toronto, ON</span>
+            </div>
+            <div class="location-detail">
+              <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+              </svg>
+              <span><a href="tel:4164818882">416-481-8882</a> &nbsp;|&nbsp; Fax: 416-481-8883</span>
+            </div>
+            <div class="location-hours">
+              <div class="hours-title">Hours of Operation</div>
+              <div class="hours-row"><span>Monday – Friday</span><span>9:00 AM – 6:00 PM</span></div>
+              <div class="hours-row"><span>Saturday</span><span>10:00 AM – 5:00 PM</span></div>
+              <div class="hours-row"><span>Sunday</span><span>Closed</span></div>
+            </div>
+            <a href="https://www.google.com/maps/search/3080+Yonge+Street+Toronto" target="_blank" rel="noopener" class="location-cta">
+              Get Directions
+              <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="section">
+    <div class="container">
+      <div class="testimonials-header">
+        <p class="eyebrow reveal">Client Stories</p>
+        <h2 class="reveal reveal-delay-1">What Toronto<br/><em class="italic gold">Is Saying.</em></h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <span class="quote-mark">"</span>
+          <p class="testimonial-text">I've been going to Zoom Optical for years. The level of service is unlike any optometrist I've visited — they genuinely care about finding you the right frame, not just making a sale. I won't go anywhere else.</p>
+          <div class="testimonial-author">
+            <img class="author-avatar"
+              src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&q=80&auto=format&fit=crop&crop=face"
+              alt="Sarah M." loading="lazy"/>
+            <div>
+              <div class="stars">★★★★★</div>
+              <div class="author-name">Sarah M.</div>
+              <div class="author-detail">Financial District, Toronto</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-1">
+          <span class="quote-mark">"</span>
+          <p class="testimonial-text">As someone who's worn glasses their whole life, finding a place that truly understands eyewear as fashion is rare. The Lindberg frames I picked up here get more compliments than anything else I own. Incredible selection.</p>
+          <div class="testimonial-author">
+            <img class="author-avatar"
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&q=80&auto=format&fit=crop&crop=face"
+              alt="James T." loading="lazy"/>
+            <div>
+              <div class="stars">★★★★★</div>
+              <div class="author-name">James T.</div>
+              <div class="author-detail">Yonge Lawrence, Toronto</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal reveal-delay-2">
+          <span class="quote-mark">"</span>
+          <p class="testimonial-text">The eye exam was the most thorough I've had anywhere. They found a subtle issue my previous optometrist had missed for two years. The team is professional, kind, and clearly knowledgeable. Highly recommended.</p>
+          <div class="testimonial-author">
+            <img class="author-avatar"
+              src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&q=80&auto=format&fit=crop&crop=face"
+              alt="Diana K." loading="lazy"/>
+            <div>
+              <div class="stars">★★★★★</div>
+              <div class="author-name">Diana K.</div>
+              <div class="author-detail">Toronto, ON</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <div class="cta-banner">
+    <div class="cta-bg"></div>
+    <div class="cta-overlay"></div>
+    <div class="container">
+      <div class="cta-content">
+        <p class="eyebrow reveal">Ready To Begin?</p>
+        <h2 class="reveal reveal-delay-1">Your Perfect Pair<br/><em class="italic gold">Awaits.</em></h2>
+        <p class="reveal reveal-delay-2">Visit us at either of our two Toronto locations. Book your eye exam today, or simply walk in and let our team guide you to the frames that were made for you.</p>
+        <div class="cta-actions reveal reveal-delay-3">
+          <a href="#contact" class="btn-primary">Book Eye Exam</a>
+          <a href="tel:4163508880" class="btn-secondary">Call Us: 416-350-8880</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p class="eyebrow reveal">Get In Touch</p>
+          <h2 class="reveal reveal-delay-1">Let's Find Your<br/><em class="italic gold">Perfect Clarity.</em></h2>
+          <p class="reveal reveal-delay-2">Book an eye exam, ask about our collections, or simply come in. Our team at both locations is ready to help you see and look your absolute best.</p>
+          <div class="reveal reveal-delay-3">
+            <div class="contact-detail">
+              <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/>
+              </svg>
+              <a href="mailto:info@zoomoptical.ca">Info@zoomoptical.ca</a>
+            </div>
+            <div class="contact-detail">
+              <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+              </svg>
+              <a href="tel:4163508880">416-350-8880</a>&nbsp; (King St W)
+            </div>
+            <div class="contact-detail">
+              <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+              </svg>
+              <a href="tel:4164818882">416-481-8882</a>&nbsp; (Yonge St)
+            </div>
+          </div>
+          <div class="contact-social reveal reveal-delay-4">
+            <!-- Facebook -->
+            <a href="https://www.facebook.com/zoomoptical.ca" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/ZoomOpticalToronto" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <!-- Twitter / X -->
+            <a href="https://twitter.com/ZoomOptical" target="_blank" rel="noopener" class="social-btn" aria-label="Twitter / X">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <form class="contact-form reveal reveal-delay-2" onsubmit="handleFormSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">First Name</label>
+              <input type="text" id="fname" name="fname" placeholder="Jane" required />
+            </div>
+            <div class="form-group">
+              <label for="lname">Last Name</label>
+              <input type="text" id="lname" name="lname" placeholder="Smith" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="jane@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="416-000-0000" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="location">Preferred Location</label>
+            <select id="location" name="location" required>
+              <option value="" disabled selected>Select a location</option>
+              <option value="king">145 King St W — Financial District</option>
+              <option value="yonge">3080 Yonge St — Yonge Lawrence Village</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="service">Reason for Visit</label>
+            <select id="service" name="service" required>
+              <option value="" disabled selected>What brings you in?</option>
+              <option value="exam">Eye Examination</option>
+              <option value="contacts">Contact Lens Fitting</option>
+              <option value="frames">Eyewear / Frame Selection</option>
+              <option value="followup">Follow-Up Appointment</option>
+              <option value="other">Other Enquiry</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Additional Notes (Optional)</label>
+            <textarea id="message" name="message" placeholder="Any additional information, questions, or special requests..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary" id="submitBtn" style="width:100%;text-align:center;">
+            Request Appointment
+          </button>
+          <div id="formSuccess" style="display:none; padding:1rem; border:1px solid var(--gold); color:var(--gold); font-size:0.8125rem; text-align:center; letter-spacing:0.05em;">
+            Thank you! We'll be in touch within 24 hours to confirm your appointment.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="nav-logo">ZOOM <span>OPTICAL</span></span>
+          <p class="footer-tagline">"Zoom In the beauty<br/>of the world."</p>
+          <div class="contact-social" style="margin-top:0;">
+            <a href="https://www.facebook.com/zoomoptical.ca" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/ZoomOpticalToronto" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="https://twitter.com/ZoomOptical" target="_blank" rel="noopener" class="social-btn" aria-label="Twitter">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul class="footer-links">
+            <li><a href="#who">Who We Are</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#collections">Collections</a></li>
+            <li><a href="#where">Locations</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#contact">Book Appointment</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>King Street West</h4>
+          <p class="footer-address">145 King Street West<br/>Concourse Level<br/>Toronto, ON</p>
+          <p class="footer-phone"><a href="tel:4163508880">416-350-8880</a></p>
+        </div>
+        <div class="footer-col">
+          <h4>Yonge Lawrence</h4>
+          <p class="footer-address">3080 Yonge Street<br/>Toronto, ON</p>
+          <p class="footer-phone"><a href="tel:4164818882">416-481-8882</a></p>
+          <p class="footer-address" style="margin-top:1rem;">
+            <a href="mailto:info@zoomoptical.ca" style="color:rgba(154,146,138,0.7); transition:color 0.3s ease;"
+              onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='rgba(154,146,138,0.7)'">
+              Info@zoomoptical.ca
+            </a>
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Zoom Optical. All rights reserved.</span>
+        <span>Toronto's Premier Eyewear Boutique</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ── LOADER ─────────────────────────────────────────── */
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const loader = document.getElementById('loader');
+        loader.classList.add('fade-out');
+        setTimeout(() => loader.remove(), 700);
+      }, 1800);
+    });
+
+    /* ── NAVBAR SCROLL ──────────────────────────────────── */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+      document.getElementById('btt').classList.toggle('visible', window.scrollY > 600);
+    }, { passive: true });
+
+    /* ── MOBILE NAV ─────────────────────────────────────── */
+    const toggle = document.getElementById('mobileToggle');
+    const navLinks = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', isOpen);
+      toggle.querySelectorAll('span')[0].style.transform = isOpen ? 'rotate(45deg) translate(5px,5px)' : '';
+      toggle.querySelectorAll('span')[1].style.opacity  = isOpen ? '0' : '1';
+      toggle.querySelectorAll('span')[2].style.transform = isOpen ? 'rotate(-45deg) translate(5px,-5px)' : '';
+    });
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      toggle.querySelectorAll('span')[0].style.transform = '';
+      toggle.querySelectorAll('span')[1].style.opacity = '1';
+      toggle.querySelectorAll('span')[2].style.transform = '';
+    }));
+
+    /* ── SCROLL REVEAL ──────────────────────────────────── */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    /* ── CUSTOM CURSOR (desktop) ─────────────────────────── */
+    const dot  = document.getElementById('cursorDot');
+    const ring = document.getElementById('cursorRing');
+    const isMobile = 'ontouchstart' in window || window.innerWidth < 768;
+    if (!isMobile) {
+      let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+      let dx = mx, dy = my;  // dot  — fast lerp
+      let rx = mx, ry = my;  // ring — slow lerp
+      document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+      (function tickCursor() {
+        // dot follows tightly
+        dx += (mx - dx) * 0.38;
+        dy += (my - dy) * 0.38;
+        // ring trails behind
+        rx += (mx - rx) * 0.12;
+        ry += (my - ry) * 0.12;
+        dot.style.transform  = `translate3d(${dx - 3.5}px, ${dy - 3.5}px, 0)`;
+        ring.style.transform = `translate3d(${rx - 18}px,  ${ry - 18}px,  0)`;
+        requestAnimationFrame(tickCursor);
+      })();
+      document.querySelectorAll('a, button, .brand-card, .service-card, .trend-card, .location-card, .testimonial-card').forEach(el => {
+        el.addEventListener('mouseenter', () => ring.classList.add('hovering'));
+        el.addEventListener('mouseleave', () => ring.classList.remove('hovering'));
+      });
+    } else {
+      dot.style.display = 'none';
+      ring.style.display = 'none';
+    }
+
+    /* ── HERO PARALLAX — driven by Lenis (no separate RAF) ── */
+    // Wired up inside the Lenis block below so scroll values stay in sync
+
+    /* ── FORM SUBMIT ────────────────────────────────────── */
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submitBtn');
+      btn.textContent = 'Sending…';
+      btn.style.opacity = '0.7';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.style.display = 'none';
+        document.getElementById('formSuccess').style.display = 'block';
+      }, 1200);
+    }
+
+    /* ── LENIS SMOOTH SCROLL ────────────────────────────── */
+    const lenis = new Lenis({
+      duration: 1.1,
+      easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothTouch: false,
+    });
+
+
+    (function rafLenis(time) {
+      lenis.raf(time);
+      requestAnimationFrame(rafLenis);
+    })(0);
+
+    // Rewire anchor clicks through Lenis
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) lenis.scrollTo(target, { offset: -80, duration: 1.3 });
+      });
+    });
+
+    /* ── SMART IMAGE LAZY LOAD ─────────────────────────── */
+    (function () {
+      const PLACEHOLDER = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+
+      function revealImg(img) {
+        img.addEventListener('load',  () => img.classList.add('img-ready'), { once: true });
+        img.addEventListener('error', () => img.classList.add('img-ready'), { once: true });
+        if (img.complete && img.naturalWidth > 0) img.classList.add('img-ready');
+      }
+
+      // Collect all <img> with loading="lazy"
+      const lazyImgs = [...document.querySelectorAll('img[loading="lazy"]')];
+
+      // Swap to data-src so we control when they load
+      lazyImgs.forEach(img => {
+        img.dataset.lazySrc = img.src;
+        img.removeAttribute('loading');
+        img.src = PLACEHOLDER;
+      });
+
+      // Observer fires 900px BEFORE the image enters viewport → images are
+      // already loaded by the time you scroll to them
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const img = entry.target;
+          img.src = img.dataset.lazySrc;
+          revealImg(img);
+          io.unobserve(img);
+        });
+      }, { rootMargin: '900px 0px', threshold: 0 });
+
+      lazyImgs.forEach(img => io.observe(img));
+
+      // Eagerly-loaded images (hero, no loading attr) just need the fade-in
+      document.querySelectorAll('img:not([data-lazy-src])').forEach(revealImg);
+    })();
+
+    /* ── ACTIVE NAV HIGHLIGHT ──────────────────────────── */
+    const sections = document.querySelectorAll('section[id], div[id]');
+    const navAnchors = document.querySelectorAll('.nav-links a');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          navAnchors.forEach(a => a.style.color = '');
+          const active = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+          if (active) active.style.color = 'var(--cream)';
+        }
+      });
+    }, { threshold: 0.4 });
+    sections.forEach(s => io.observe(s));
+  </script>
+</body>
+</html>
